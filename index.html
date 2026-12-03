@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WES Applicant Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <button id="hamburgerBtn" class="hamburger-btn" type="button" aria-label="Open menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+        <div class="brand-lockup">
+          <span class="brand-mark">WES</span>
+          <span class="brand-sub">World Education Services</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <span class="status-pill">In Progress</span>
+        <div id="headerAvatar" class="avatar-circle" title="Applicant Account">mt</div>
+      </div>
+    </header>
+
+    <!-- Backdrop for Mobile / Drawer -->
+    <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+    <!-- Main Layout -->
+    <div class="workspace">
+      <!-- Navigation Drawer / Desktop Sidebar -->
+      <aside id="navDrawer" class="side-nav" aria-label="Primary Navigation">
+        <div class="profile-summary">
+          <div id="drawerAvatar" class="avatar-circle avatar-lg">mt</div>
+          <div class="profile-meta">
+            <div id="applicantName" class="applicant-name">mouad taoulilit</div>
+            <div id="applicantEmail" class="applicant-email">mouad.taoulilit@example.com</div>
+            <div class="ref-tag">WES Ref: #8492014</div>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" type="button" data-view="dashboard">
+            <span>Dashboard</span>
+          </button>
+          <button class="nav-item" type="button" data-view="profile">
+            <span>My Profile</span>
+          </button>
+          <button class="nav-item" type="button" data-view="packages">
+            <span>Evaluation &amp; Transfer</span>
+          </button>
+          <button class="nav-item" type="button" data-view="resources">
+            <span>Resources</span>
+          </button>
+        </nav>
+
+        <div class="drawer-footer">
+          <div class="dispatch-mini">
+            <span>Destination:</span>
+            <strong>Algeria</strong>
+          </div>
+          <button id="logoutBtn" class="logout-btn" type="button">Logout</button>
+        </div>
+      </aside>
+
+      <!-- Main Content Canvas -->
+      <main class="main-content">
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="page-view active">
+          <div class="page-header">
+            <div>
+              <h1>Application Overview</h1>
+              <p class="muted">Credential evaluation and document dispatch summary.</p>
+            </div>
+            <div class="badge-group">
+              <span class="chip chip-green">Application Status: In Progress</span>
+              <span class="chip chip-neutral">Estimated Turnaround: 3 Months</span>
+            </div>
+          </div>
+
+          <!-- Processing & Algeria Dispatch Banner -->
+          <div class="card highlight-card">
+            <div class="card-top-row">
+              <div>
+                <div class="eyebrow">ACTIVE PROCESSING &amp; DISPATCH</div>
+                <h2>Your application is currently in processing</h2>
+                <p class="body-copy">
+                  Your file is undergoing verification and evaluation review. Estimated processing and dispatch
+                  time to send the completed evaluation back to <strong>Algeria</strong> is <strong>3 months</strong>.
+                </p>
+              </div>
+              <div class="timeline-box">
+                <div class="timeline-metric">3 Months</div>
+                <div class="timeline-caption">Est. Processing &amp; Dispatch</div>
+                <div class="timeline-dest">Destination: Algeria</div>
+              </div>
+            </div>
+
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill"></div>
+            </div>
+
+            <div class="milestone-grid">
+              <div class="milestone done">
+                <span class="step-dot"></span>
+                <div>
+                  <strong>Application Submitted</strong>
+                  <small>Account &amp; request verified</small>
+                </div>
+              </div>
+              <div class="milestone current">
+                <span class="step-dot"></span>
+                <div>
+                  <strong>In Processing</strong>
+                  <small>Evaluation &amp; verification active</small>
+                </div>
+              </div>
+              <div class="milestone upcoming">
+                <span class="step-dot"></span>
+                <div>
+                  <strong>Dispatch to Algeria</strong>
+                  <small>Estimated within 3 months</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Summary Cards -->
+          <div class="cards-grid">
+            <div class="card">
+              <div class="card-label">Current Status</div>
+              <div class="card-value">In Progress</div>
+              <p class="card-note">Documents received and queued for review.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-label">Processing Timeframe</div>
+              <div class="card-value">3 Months</div>
+              <p class="card-note">Standard review and dispatch window.</p>
+            </div>
+
+            <div class="card">
+              <div class="card-label">Return Dispatch Location</div>
+              <div class="card-value">Algeria</div>
+              <p class="card-note">Scheduled dispatch upon completion.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: MY PROFILE -->
+        <section id="view-profile" class="page-view">
+          <div class="page-header">
+            <div>
+              <h1>My Profile</h1>
+              <p class="muted">Registered applicant details on file.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <dl class="details-list">
+              <div class="detail-row">
+                <dt>Full Name</dt>
+                <dd id="profileNameVal">mouad taoulilit</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Email Address</dt>
+                <dd id="profileEmailVal">mouad.taoulilit@example.com</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Reference Number</dt>
+                <dd>#8492014</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Dispatch Country</dt>
+                <dd>Algeria</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Application Status</dt>
+                <dd>In Progress (Est. 3 Months)</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <!-- VIEW 3: EVALUATION & TRANSFER -->
+        <section id="view-packages" class="page-view">
+          <div class="page-header">
+            <div>
+              <h1>Evaluation &amp; Transfer Services</h1>
+              <p class="muted">Active service options associated with your application.</p>
+            </div>
+          </div>
+
+          <div class="cards-grid two-col">
+            <div class="card">
+              <div class="eyebrow">CREDENTIAL REPORT</div>
+              <h3>Course-by-Course / Document Evaluation</h3>
+              <p class="body-copy">
+                Comprehensive review of academic records with status currently <strong>In Progress</strong> and an
+                estimated <strong>3-month</strong> processing and dispatch timeline to <strong>Algeria</strong>.
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="eyebrow">SECURE FILE TRANSFER</div>
+              <h3>Official Document &amp; Dispatch Handling</h3>
+              <p class="body-copy">
+                Verified handling and dispatch coordination for delivery to <strong>Algeria</strong> once evaluation
+                steps are finalized.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: RESOURCES -->
+        <section id="view-resources" class="page-view">
+          <div class="page-header">
+            <div>
+              <h1>Applicant Resources</h1>
+              <p class="muted">Standard information regarding processing and dispatch.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Processing &amp; Dispatch Notes</h3>
+            <p class="body-copy">
+              Applications marked <strong>In Progress</strong> follow standard verification steps before final
+              dispatch. For this file, the estimated timeframe to process and send back to <strong>Algeria</strong>
+              is <strong>3 months</strong>.
+            </p>
+          </div>
+        </section>
+
+        <!-- VIEW 5: SIGN-IN PORTAL -->
+        <section id="view-signin" class="page-view">
+          <div class="signin-card card">
+            <div class="brand-lockup signin-brand">
+              <span class="brand-mark">WES</span>
+              <span class="brand-sub">Applicant Sign In</span>
+            </div>
+            <h2>Sign in to your account</h2>
+            <p class="muted">Access your application status and dispatch details.</p>
+
+            <form id="signinForm" class="signin-form">
+              <label class="field">
+                <span>Email Address</span>
+                <input id="signinEmail" type="email" value="mouad.taoulilit@example.com" required />
+              </label>
+              <label class="field">
+                <span>Password</span>
+                <input id="signinPassword" type="password" value="••••••••••••" required />
+              </label>
+              <button class="primary-btn" type="submit">Sign In</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
