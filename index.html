@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WES Evaluation Portal — Application Status</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <button class="menu-btn" id="menuToggleBtn" aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <a href="#overview" class="brand-badge" id="brandHomeLink">WES</a>
+      </div>
+      <div class="nav-right">
+        <button class="sign-in-pill" id="accountSignInBtn" type="button">Account Sign-In</button>
+      </div>
+    </div>
+    <nav class="drawer-nav" id="drawerNav" aria-label="Portal sections">
+      <button type="button" class="nav-tab active" data-view="overview">Application Overview</button>
+      <button type="button" class="nav-tab" data-view="profile">Applicant Profile</button>
+      <button type="button" class="nav-tab" data-view="transactions">Transactions &amp; Fees</button>
+    </nav>
+  </header>
+
+  <main class="page-container">
+    <!-- OVERVIEW VIEW -->
+    <section id="view-overview" class="view-section active">
+      <div class="card app-header-card">
+        <div class="app-header-row">
+          <div class="doc-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="5" width="16" height="14" rx="2" />
+              <line x1="8" y1="10" x2="11" y2="10" />
+              <line x1="8" y1="14" x2="11" y2="14" />
+              <line x1="14" y1="10" x2="16" y2="10" />
+              <line x1="14" y1="14" x2="16" y2="14" />
+            </svg>
+          </div>
+          <div>
+            <div class="app-date-label" id="headerAppDate">Application 11-16-2026</div>
+            <h1 class="app-title" id="headerAppTitle">Canada Immigration</h1>
+          </div>
+        </div>
+
+        <div class="status-banner">
+          <div class="status-eyebrow">APPLICATION STATUS &amp; RETURN DISPATCH</div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusBadgeText">In Progress — Processing</span>
+          </div>
+          <p class="status-description" id="statusDescriptionText">
+            Your evaluation application is currently <strong>In Progress — Processing</strong>. The estimated processing and dispatch turnaround is <strong>3 months</strong> to send your completed package back to <strong>Algeria</strong>.
+          </p>
+
+          <div class="metric-stack">
+            <div class="metric-box">
+              <div class="metric-label">Current Status</div>
+              <div class="metric-value" id="metricStatus">In Progress — Processing</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Estimated Time</div>
+              <div class="metric-value" id="metricEstimatedTime">3 Months</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Return Destination</div>
+              <div class="metric-value" id="metricDestination">Algeria</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card balance-card">
+        <div class="destination-highlight">
+          <div class="highlight-label">Return Destination</div>
+          <div class="highlight-value" id="cardDestination">Algeria</div>
+        </div>
+        <div class="balance-row">
+          <span class="balance-label">Balance</span>
+          <span class="balance-amount" id="cardBalance">$634 USD</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-heading">Transactions</h2>
+        <ul class="tx-list" id="overviewTxList"></ul>
+      </div>
+
+      <div class="card info-tile-card">
+        <div class="info-tile-row">
+          <div class="circle-icon teal-circle" aria-hidden="true">$</div>
+          <div class="info-tile-content">
+            <h2 class="tile-title">Evaluation &amp; Fees</h2>
+            <p class="tile-subtitle" id="feesSummaryText">ICAP (US$350) &amp; Secure File Transfer ($284 USD)</p>
+            <button type="button" class="link-action" id="openTransactionsBtn">View Packages &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card info-tile-card">
+        <div class="info-tile-row">
+          <div class="circle-icon purple-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="8" y1="13" x2="16" y2="13" />
+              <line x1="8" y1="17" x2="13" y2="17" />
+            </svg>
+          </div>
+          <div class="info-tile-content">
+            <h2 class="tile-title">Documents &amp; Return Dispatch</h2>
+            <p class="tile-subtitle" id="dispatchSummaryText">
+              Evaluation package in processing (Est. <strong>3 months</strong>) return dispatch to <strong>Algeria</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLICANT PROFILE VIEW -->
+    <section id="view-profile" class="view-section">
+      <div class="card profile-card">
+        <div class="profile-top">
+          <div>
+            <div class="app-date-label" id="profileAppDate">Application 11-16-2026</div>
+            <h1 class="profile-heading">Applicant<br />Profile</h1>
+          </div>
+          <button type="button" class="overview-back-btn" id="backToOverviewBtn">&larr;<br />Overview</button>
+        </div>
+
+        <dl class="profile-list" id="profileDetailsList"></dl>
+      </div>
+    </section>
+
+    <!-- TRANSACTIONS VIEW -->
+    <section id="view-transactions" class="view-section">
+      <div class="card">
+        <div class="profile-top">
+          <div>
+            <div class="app-date-label">Billing &amp; Dispatch Summary</div>
+            <h1 class="profile-heading">Transactions &amp; Fees</h1>
+          </div>
+          <button type="button" class="overview-back-btn" id="txBackToOverviewBtn">&larr;<br />Overview</button>
+        </div>
+        <ul class="tx-list" id="fullTxList"></ul>
+        <div class="total-bar">
+          <span>Total Balance</span>
+          <strong id="fullTotalBalance">$634 USD</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" class="support-fab" id="supportFabBtn" aria-label="Open support note">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  </button>
+
+  <div class="modal-backdrop" id="infoModalBackdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Portal Information</h2>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
